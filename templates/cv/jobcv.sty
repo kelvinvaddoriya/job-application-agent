@@ -1,0 +1,160 @@
+% jobcv.sty — the standard layout for every generated CV and LaTeX cover letter.
+%
+% Ported from the hand-made CV this project's author keeps on their portfolio site
+% (a label column on the left, content on the right, hairline rules, Inter, greys).
+% scripts/make_tailored_cv.py and scripts/make_cover_letter_tex.py write content
+% that uses only the commands below; change the look here, never in a generator.
+% Compile with XeLaTeX (fontspec), from this folder, so fonts/ resolves.
+%
+%   \cvheader{Name}{Title}{photo file or empty}    then \contact{...} lines inside
+%   \cvsection{Label}{ ...content... }            one row: label left, content right
+%   \entry{Title}{Organisation}{Dates}{Place}     job / degree heading (any of the last three may be empty)
+%   \project{Name}{Short description}{Dates}      project heading
+%   \desc{...}                                    soft paragraph under an entry
+%   \tech{Python · FastAPI}                       small grey technology line
+%   \begin{bullets} \item ... \end{bullets}       dash bullets
+%   \row{Label}{Value}                            label/value line (skills)
+%   \entrygap                                     space between two entries
+%   \sep                                          a grey middle dot separator
+%   \cvpagebreak                                  start the next section on a new page
+%   \cvlink{url}{text}                            underlined link with a ↗ mark
+%
+%   Letters:  \letterhead{Name}{Title}{contact lines}, then the body inside
+%             \begin{letterbody} ... \end{letterbody}
+%
+% The CV footer (centred page x / y) is added automatically; letters have none.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{jobcv}
+
+\RequirePackage[a4paper,top=13mm,bottom=17mm,left=17mm,right=17mm,footskip=9mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\RequirePackage{array}
+\RequirePackage{calc}
+\RequirePackage{lastpage}
+\RequirePackage[normalem]{ulem}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- fonts ----------
+\setmainfont{Inter}[
+  Path = fonts/,
+  UprightFont = Inter-Regular.otf,
+  ItalicFont = Inter-Italic.otf,
+  BoldFont = Inter-SemiBold.otf,
+  RawFeature = -calt,
+]
+% No letter-spacing on labels and no contextual alternates: both break
+% text extraction (applicant-tracking systems read "EX PE RIE N CE", lose "+").
+\newfontfamily\mediumfont{Inter-Medium.otf}[Path = fonts/, RawFeature = -calt]
+\newfontfamily\labelfont{Inter-Medium.otf}[Path = fonts/, RawFeature = -calt]
+\newfontfamily\numfont{Inter-Regular.otf}[Path = fonts/, Numbers = Monospaced, RawFeature = -calt]
+
+% ---------- colours ----------
+\definecolor{ink}{HTML}{1F1F1F}
+\definecolor{soft}{HTML}{4A4A4A}
+\definecolor{mute}{HTML}{8A8A8A}
+\definecolor{hair}{HTML}{E3E3E3}
+\AtBeginDocument{\color{ink}\fontsize{9.2}{13.3}\selectfont}
+
+% ---------- page ----------
+\def\ps@cv{%
+  \def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfill{\fontsize{7.6}{10}\selectfont\color{mute}%
+    \numfont\thepage\ / \pageref*{LastPage}}\hfill}%
+  \let\@evenfoot\@oddfoot}
+\pagestyle{cv}
+\newcommand{\cvpagebreak}{\newpage}
+\newlength{\sectionpad}\setlength{\sectionpad}{4.6mm}
+\frenchspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newlength{\labelw}\setlength{\labelw}{30mm}
+\newlength{\labelgap}\setlength{\labelgap}{6mm}
+\newlength{\contentw}
+
+\newcommand{\sep}{\textcolor{mute}{\hspace{2.2mm}·\hspace{2.2mm}}}
+
+% \cvlink{url}{text}: underlined text plus a small ↗ link mark
+\def\cv@ul{\bgroup\markoverwith{\textcolor{mute}{\rule[-1.9pt]{1pt}{.4pt}}}\ULon}
+\newcommand{\cvlink}[2]{\href{#1}{\cv@ul{#2}\hspace{.9mm}{\color{mute}\fontsize{7.4}{10}\selectfont ↗}}}
+\newcommand{\small@}{\fontsize{8.4}{12}\selectfont}
+
+% ---------- header ----------
+% \cvheader{Name}{Title}{photo}{contact lines} — an empty photo gives the text the full width
+\newcommand{\cv@headtext}[3]{%
+  {\mediumfont\fontsize{21}{25}\selectfont #1\par}
+  \vspace{1.6mm}
+  {\fontsize{10.5}{14}\selectfont\color{soft} #2\par}
+  \vspace{4mm}
+  {\fontsize{8.6}{12.6}\selectfont\color{soft} #3\par}}
+\newcommand{\cvheader}[4]{%
+  \if\relax\detokenize{#3}\relax
+    \begin{minipage}[t]{\linewidth}\cv@headtext{#1}{#2}{#4}\end{minipage}\par
+  \else
+    \begin{minipage}[t]{\linewidth-34mm}\cv@headtext{#1}{#2}{#4}\end{minipage}%
+    \hfill
+    \begin{minipage}[t]{26mm}
+      \vspace{-15pt}\includegraphics[width=26mm,height=32mm,keepaspectratio=false]{#3}
+    \end{minipage}\par
+  \fi
+  \vspace{5mm}%
+}
+\newcommand{\contact}[1]{#1\par\vspace{.8mm}}
+
+% ---------- sections ----------
+\newcommand{\cvsection}[2]{%
+  \setlength{\contentw}{\linewidth-\labelw-\labelgap}%
+  {\color{hair}\hrule height .6pt}\vspace{\sectionpad}%
+  \noindent
+  \begin{minipage}[t]{\labelw}
+    \vspace{0pt}{\labelfont\fontsize{7.6}{13.3}\selectfont\color{mute}\MakeUppercase{#1}}
+  \end{minipage}%
+  \hspace{\labelgap}%
+  \begin{minipage}[t]{\contentw}
+    \vspace{0pt}\raggedright #2
+  \end{minipage}\par
+  \vspace{\sectionpad}%
+}
+
+% ---------- entries ----------
+\newcommand{\entrygap}{\par\vspace{3.6mm}}
+\newcommand{\entry}[4]{%
+  {\bfseries #1}\if\relax\detokenize{#2}\relax\else{\color{soft}\ ·\ #2}\fi
+  \hfill{\numfont\small@\color{mute}#3}\par
+  \if\relax\detokenize{#4}\relax\else{\small@\color{mute}#4\par}\fi
+}
+\newcommand{\project}[3]{%
+  {\bfseries #1}\if\relax\detokenize{#2}\relax\else{\color{soft}\ ·\ #2}\fi
+  \hfill{\numfont\small@\color{mute}#3}\par
+}
+\newcommand{\desc}[1]{\vspace{.6mm}{\color{soft}#1\par}}
+\newcommand{\tech}[1]{\vspace{.6mm}{\fontsize{8.2}{11.5}\selectfont\color{mute}#1\par}}
+
+\newenvironment{bullets}{%
+  \vspace{.8mm}\color{soft}%
+  \begin{itemize}[label={\textcolor{mute}{–}},leftmargin=3.4mm,labelsep=1.6mm,
+    itemsep=.5mm,topsep=0pt,parsep=0pt,partopsep=0pt]%
+}{\end{itemize}}
+
+% \row{Label}{Value} — one line of a label/value list (skills). A long label wraps
+% inside its column instead of running into the value.
+\newcommand{\row}[2]{%
+  \parbox[t]{28mm}{\raggedright\leavevmode{\color{mute}#1}\strut}\hspace{4mm}%
+  \parbox[t]{\contentw-32mm}{\raggedright\leavevmode{\color{soft}#2}\strut}\par\vspace{.9mm}%
+}
+
+% ---------- letters ----------
+% Same header as the CV (no photo), a hairline, then a body at reading size.
+\newcommand{\letterhead}[3]{%
+  \thispagestyle{empty}%
+  \cvheader{#1}{#2}{}{#3}%
+  {\color{hair}\hrule height .6pt}\vspace{9mm}%
+}
+\newenvironment{letterbody}{%
+  \fontsize{10}{14.6}\selectfont\setlength{\parskip}{2.8mm}\raggedright%
+}{\par}
+
+\endinput

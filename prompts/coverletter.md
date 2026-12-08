@@ -29,7 +29,7 @@ rather than writing a letter from the wrong language's template. Write the calli
 umlauts typed into a bash heredoc are read as cp1252 and mangle.
 
 **If the CV for this job is a tailored LaTeX one** (`make_tailored_cv.py`), set the letter in the same
-design instead: add a `LETTERS` entry under the job's slug in `application/cv_data.py` and run
+design (`templates/cv/jobcv.sty`, the CV's header and type) instead: add a `LETTERS` entry under the job's slug in `application/cv_data.py` and run
 `PYTHONUTF8=1 python scripts/make_cover_letter_tex.py --job <slug> --compile`. It prints the word
 count, `--wordcount` checks every letter against the language's range, and it writes the PDF
 directly, so the docx conversion below does not apply.

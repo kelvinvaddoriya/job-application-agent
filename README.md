@@ -124,7 +124,8 @@ python scripts/tracker.py emails                # did email applications actuall
 - `pip install -r requirements.txt` for the document scripts (`python-docx`, `pypdf`, `Pillow`).
 - A coding agent with shell access.
 - A browser harness, for the Apply state only (see below).
-- Optional: `pdflatex` for per-job tailored CVs, and Windows with Word for `docx2pdfa.ps1` and the
+- Optional: `xelatex` (TeX Live or MiKTeX) for per-job tailored CVs and LaTeX letters, which all use the
+  standard layout in `templates/cv/` (fonts bundled), and Windows with Word for `docx2pdfa.ps1` and the
   scheduled-task scripts.
 
 ### Browser harness

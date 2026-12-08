@@ -4,7 +4,8 @@
     cp application/cv_data.example.py application/cv_data.py     # cv_data.py is gitignored
 
 Read by scripts/make_tailored_cv.py (LaTeX CV), scripts/make_cover_letter_tex.py
-(LaTeX letter) and scripts/make_combined_cv.py (.docx CV). Every fact here is a
+(LaTeX letter) and scripts/make_combined_cv.py (.docx CV). Both LaTeX outputs are
+set in the one standard layout, templates/cv/jobcv.sty: this file is content only. Every fact here is a
 rendering of something in application/resume.md, which stays the source of truth:
 when resume.md changes, change it here too, and never add a claim here first.
 
@@ -24,9 +25,10 @@ Try the example end to end before filling in your own:
 NAME = "Jane Doe"
 FILE_STEM = "Jane_Doe"      # -> CV_Jane_Doe.pdf / Lebenslauf_Jane_Doe.pdf; match your designed CV's filename
 DOB_DE = "01.01.2000"       # shown on German CVs only, where it is customary; set to None to omit
-CONTACT = ["jane.doe@example.com", "(+49) 000 0000000"]
-ADDRESS = {"en": "Musterstr. 1, 12345 Musterstadt, Germany",
-           "de": "Musterstr. 1, 12345 Musterstadt, Deutschland"}
+CONTACT = ["(+49) 000 0000000", "jane.doe@example.com"]   # an entry with @ becomes a mailto link
+ADDRESS = {"en": "Musterstadt, Germany",                   # first item of the header's contact line
+           "de": "Musterstadt, Deutschland"}
+PHOTO = None                # e.g. "application/CV/primary/photo.jpg" (gitignored); 26 x 32 mm, top right
 LINKS = [  # (label shown, URL) - only URLs that actually resolve
     ("linkedin.com/in/jane-doe", "https://linkedin.com/in/jane-doe"),
     ("github.com/janedoe", "https://github.com/janedoe"),
@@ -35,26 +37,27 @@ LINKS = [  # (label shown, URL) - only URLs that actually resolve
 EDUCATION = [
     dict(
         degree={"en": "M.Sc. Computer Science", "de": "M. Sc. Informatik"},
-        org={"en": "Example University, Germany", "de": "Beispieluniversität, Deutschland"},
-        dates={"en": "10/2024 -- present (expected 09/2026)", "de": "10.2024 -- heute (Abschluss vsl. 09.2026)"},
-        note={"en": "Machine Learning | Distributed Systems | Information Retrieval",
-              "de": "Maschinelles Lernen | Verteilte Systeme | Information Retrieval"},
+        org={"en": "Example University", "de": "Beispieluniversität"},
+        place={"en": "Musterstadt, Germany · Expected 09/2026", "de": "Musterstadt, Deutschland · Abschluss vsl. 09/2026"},
+        dates="10/2024 – present",
+        note={"en": "Machine Learning · Distributed Systems · Information Retrieval",
+              "de": "Maschinelles Lernen · Verteilte Systeme · Information Retrieval"},
     ),
     dict(
         degree={"en": "B.Sc. Computer Science", "de": "B. Sc. Informatik"},
         org={"en": "Sample Institute of Technology", "de": "Sample Institute of Technology"},
-        dates={"en": "10/2020 -- 09/2024", "de": "10.2020 -- 09.2024"},
-        note={"en": "Data Structures \\& Algorithms | Databases | Linear Algebra",
-              "de": "Datenstrukturen \\& Algorithmen | Datenbanken | Lineare Algebra"},
+        dates="10/2020 – 09/2024",
+        note={"en": "Data Structures \\& Algorithms · Databases · Linear Algebra",
+              "de": "Datenstrukturen \\& Algorithmen · Datenbanken · Lineare Algebra"},
     ),
 ]
 
 EXPERIENCE = {
     "assistant": dict(
         role={"en": "Student Assistant", "de": "Studentische Hilfskraft"},
-        org={"en": "Example University -- Musterstadt, Germany",
-             "de": "Beispieluniversität -- Musterstadt, Deutschland"},
-        dates={"en": "04/2025 -- 09/2025", "de": "04.2025 -- 09.2025"},
+        org={"en": "Example University", "de": "Beispieluniversität"},
+        place={"en": "Musterstadt, Germany", "de": "Musterstadt, Deutschland"},   # optional; may be omitted
+        dates="04/2025 – 09/2025",
         bullets={
             "en": ["Built an image classifier by transfer learning on a pretrained CNN and "
                    "reported accuracy on a held-out test split.",
@@ -67,22 +70,25 @@ EXPERIENCE = {
 }
 
 PROJECTS = {
+    # Rendered as: Name (linked if url) · tagline ........ dates / desc / bullets / stack line.
     "docsearch": dict(
-        title={"en": "DocSearch -- grounded question answering over manuals",
-               "de": "DocSearch -- belegbasierte Fragebeantwortung über Handbücher"},
-        dates={"en": "01/2026 -- present", "de": "01.2026 -- heute"},
-        stack="Python, FastAPI, hybrid vector + BM25 retrieval, Postgres",
-        bullets={
-            "en": ["Retrieval pipeline that answers a question and cites the passage it came from.",
-                   "Evaluated chunking strategies against a hand-labelled question set."],
-            "de": ["Retrieval-Pipeline, die eine Frage beantwortet und die zugrunde liegende Textstelle zitiert.",
-                   "Bewertung von Chunking-Strategien anhand eines handannotierten Fragensatzes."],
-        },
+        name="DocSearch",
+        tagline={"en": "grounded question answering over manuals",
+                 "de": "belegbasierte Fragebeantwortung über Handbücher"},
+        url="https://github.com/janedoe/docsearch",   # optional
+        dates="",                                      # optional; the portfolio layout leaves it blank
+        desc={"en": "A retrieval pipeline that answers a question and cites the passage it came from. "
+                    "Chunking strategies were compared against a hand-labelled question set.",
+              "de": "Eine Retrieval-Pipeline, die eine Frage beantwortet und die zugrunde liegende "
+                    "Textstelle zitiert. Chunking-Strategien wurden an einem handannotierten "
+                    "Fragensatz verglichen."},
+        stack="Python · FastAPI · hybrid vector + BM25 retrieval · Postgres",
     ),
+    # Older shape, still accepted: title="Name -- tagline" and bullets instead of desc.
     "sensorboard": dict(
         title={"en": "SensorBoard -- low-power measurement node", "de": "SensorBoard -- stromsparender Messknoten"},
-        dates={"en": "03/2025 -- 08/2025", "de": "03.2025 -- 08.2025"},
-        stack="C++, ESP32, SPI, BLE, KiCad",
+        dates="03/2025 – 08/2025",
+        stack="C++ · ESP32 · SPI · BLE · KiCad",
         bullets={
             "en": ["Designed the PCB and wrote the firmware that reads a sensor over SPI.",
                    "Streams measurements as JSON over BLE to a \\texttt{read\\_node} client."],
@@ -92,22 +98,21 @@ PROJECTS = {
     ),
 }
 
-SKILL_GROUPS = {  # key: (label, content) - content is shared by both languages
-    "programming": ({"en": "Programming", "de": "Programmierung"}, "Python · C++ · SQL"),
-    "ml": ({"en": "AI / ML", "de": "KI / Machine Learning"}, "PyTorch · scikit-learn · RAG · embeddings"),
-    "embedded": ({"en": "Embedded \\& Hardware", "de": "Embedded \\& Hardware"}, "ESP32 · SPI · BLE · KiCad"),
-    "tools": ({"en": "Tools", "de": "Werkzeuge"}, "Git · Linux · Docker · CI/CD"),
+SKILL_GROUPS = {  # key: (label, content) - one \\row each; LANGUAGES is appended as the last row
+    "programming": ({"en": "Programming", "de": "Programmierung"}, "Python, C++, SQL"),
+    "ml": ({"en": "AI", "de": "KI"}, "PyTorch, scikit-learn, RAG, embeddings"),
+    "embedded": ({"en": "Embedded \\& Hardware", "de": "Embedded \\& Hardware"}, "ESP32, SPI, BLE, KiCad"),
+    "tools": ({"en": "Tools", "de": "Werkzeuge"}, "Git, Linux, Docker, CI/CD"),
 }
 
-CERTS = {
-    "cloud": {"en": "Example Cloud Practitioner -- Example Cloud, Sep 2025",
-              "de": "Example Cloud Practitioner -- Example Cloud, 09.2025"},
+CERTS = {  # a string, an {"en","de"} pair, or (text, verify-URL) for a linked line
+    "cloud": ("Example Cloud Practitioner", "https://example.com/badge/123"),
     "english": {"en": "IELTS: CEFR C1 (English) -- May 2024", "de": "IELTS: CEFR C1 (Englisch) -- 05.2024"},
 }
 
 LANGUAGES = {
-    "en": "English (C1) $\\cdot$ German (B1)",
-    "de": "Englisch (C1) $\\cdot$ Deutsch (B1)",
+    "en": "English (C1), German (B1)",
+    "de": "Englisch (C1), Deutsch (B1)",
 }
 
 AVAILABILITY = {
@@ -118,18 +123,22 @@ AVAILABILITY = {
 # --------------------------------------------------------------------------
 # Per-job tailoring. Each entry selects and orders the facts above.
 # A German posting gets lang="de". The headline and profile never name the employer.
+# Optional per job: order=[...section keys] (default: profile, experience, projects,
+# education, skills, certs, availability), pagebreak="<key>" to start that section on
+# page 2, photo=False to drop PHOTO for this job.
 # --------------------------------------------------------------------------
 JOBS = {
     "example_ml_thesis": dict(
         folder="ExampleCorp_Master_Thesis_Retrieval",   # the package folder mkpkg.py created
         lang="en",
-        headline="Machine Learning Engineer -- Retrieval, Evaluation and Python Backends",
+        headline="Machine Learning Engineer · Retrieval and Evaluation",
         profile=(
             "Master's student in Computer Science who builds retrieval systems that show their "
             "sources. My question-answering pipeline combines vector and BM25 search behind a "
             "FastAPI service and was evaluated against a hand-labelled question set rather than "
             "by eye."
         ),
+        order=["profile", "projects", "experience", "education", "skills", "certs", "availability"],
         projects=["docsearch", "sensorboard"],
         experience=["assistant"],
         skills=["programming", "ml", "tools"],
@@ -138,7 +147,7 @@ JOBS = {
     "example_embedded_werkstudent": dict(
         folder="Musterfirma_Werkstudent_Embedded",
         lang="de",
-        headline="Embedded-Entwicklerin -- Firmware in C++, Sensorik und Leiterplattenentwurf",
+        headline="Embedded-Entwicklerin · Firmware, Sensorik, Leiterplatten",
         profile=(
             "Masterstudentin der Informatik mit praktischer Erfahrung vom Leiterplattenentwurf bis "
             "zur Firmware: Mein Messknoten liest einen Sensor über SPI aus und überträgt die "

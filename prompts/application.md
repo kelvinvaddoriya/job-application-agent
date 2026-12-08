@@ -33,7 +33,9 @@ Steps 1–3 and 5 in one call: `python scripts/mkpkg.py <Company_Job_Title> <pos
    `PYTHONUTF8=1 python scripts/make_tailored_cv.py --job <slug> --compile`. Add the job to `JOBS`
    in `application/cv_data.py` first: one entry that selects and orders existing content (`--keys`
    lists what there is to select) and never adds a fact that is not in `resume.md`. A German
-   posting gets `lang="de"`, which emits `Lebenslauf_*.pdf`.
+   posting gets `lang="de"`, which emits `Lebenslauf_*.pdf`. Every tailored CV comes out in the
+   one standard layout, `templates/cv/jobcv.sty` (XeLaTeX + bundled Inter): the job entry chooses
+   content, order (`order=`) and a page break (`pagebreak=`), never the look. Keep it to two pages.
    Never leave both a designed and a generated CV in one package folder.
    **The CV never names the employer** — not in the headline, profile, file name, or by
    naming one of their internal projects. Tailoring means selecting and ordering the user's

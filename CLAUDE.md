@@ -29,6 +29,7 @@ Each fact has exactly one home. Writing it in a second place is how this project
 | `scripts/li_jobs.py` · `scripts/ats_probe.py` | browserless discovery: LinkedIn guest sweep + tracker dedupe + language screen; public ATS APIs (Personio/Workday/SmartRecruiters/…) | never — call it |
 | `application/cv_data.py` | gitignored CV content for the generators: the resume.md facts in rendered wording, plus one `JOBS` / `LETTERS` entry per tailored job (template: `cv_data.example.py`) | never whole — `make_tailored_cv.py --keys` / `--list`, then edit the one entry |
 | `scripts/make_tailored_cv.py` · `scripts/make_cover_letter_tex.py` · `scripts/make_combined_cv.py` | generators over `cv_data.py`: per-job LaTeX CV, matching LaTeX letter, plain .docx CV | never — call it |
+| `templates/cv/jobcv.sty` (+ `fonts/`) | the one standard CV/letter layout (XeLaTeX); its header comment lists the commands | only to change how every CV looks |
 | `scripts/mkpkg.py` · `scripts/addlesson.py` | build a package folder (CV, docs, optional size cap); file a dated lesson into the right `###` | never — call it |
 | `scripts/bh_helpers.py` | browser form helpers (`li_apply_routes`, `pick_option`, `upload`, shadow-DOM `deep_*`) — `exec()` it in the heredoc | its docstring, once |
 | `scripts/creds.py` | which portals have a saved password, and what a hit proves | never — call it |

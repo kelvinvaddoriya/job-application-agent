@@ -4,8 +4,8 @@ All scripts stay flat in this folder: the prompts, the git hooks and any schedul
 by these paths. Each script's docstring has the full usage — read it once, then call the script.
 
 Stdlib-only except the document scripts, which need `python-docx`, `pypdf` and `Pillow`
-(`pip install -r ../requirements.txt`). The two LaTeX generators also need `pdflatex`
-(MiKTeX or TeX Live) for `--compile`.
+(`pip install -r ../requirements.txt`). The two LaTeX generators also need `xelatex`
+(MiKTeX or TeX Live) for `--compile`; both set their output in `../templates/cv/jobcv.sty`.
 
 ## Tracker and dashboard
 | Script | Used for |
@@ -28,7 +28,7 @@ Stdlib-only except the document scripts, which need `python-docx`, `pypdf` and `
 | `mkpkg.py` | Creates an `Application_Packages/<Company_Role>/` folder: posting, CV, supporting docs, optional size cap. Map your filenames in its `DOCS` dict |
 | `make_cover_letter.py` | Fills the .docx cover-letter template with five tailored paragraphs and prints the body word count. Strips zero-width/invisible characters from the text on the way in (`tests/test_strip_marks.py`) |
 | `docx2pdfa.ps1` | Converts a .docx to PDF/A through Word COM — plain `SaveAs` produces ~7 KB PDFs that portals reject |
-| `make_tailored_cv.py` | Builds a per-job tailored CV in LaTeX from `application/cv_data.py` and compiles it. The exception, not the default: the designed CV is what normally ships |
+| `make_tailored_cv.py` | Builds a per-job tailored CV in LaTeX from `application/cv_data.py`, in the standard layout (`templates/cv/jobcv.sty`), and compiles it. The exception, not the default: the designed CV is what normally ships |
 | `make_cover_letter_tex.py` | LaTeX cover letter in the same design as the tailored CV; `--wordcount` checks every letter against its language's range |
 | `make_combined_cv.py` | Builds a CV as .docx (EN/DE) from the section list in `cv_data.py` — the no-LaTeX route |
 
