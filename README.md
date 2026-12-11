@@ -15,6 +15,8 @@ human.
 - A browser harness connected to Chrome over CDP (Apply step only; not included — see
   [scripts/README.md](scripts/README.md))
 - Optional: `xelatex` for tailored LaTeX CVs and cover letters
+- Optional: a [Firecrawl](https://firecrawl.dev) API key (`FIRECRAWL_API_KEY`) to save postings from
+  JavaScript-rendered career pages
 
 ## Installation
 

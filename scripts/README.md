@@ -25,7 +25,7 @@ Stdlib-only except the document scripts, which need `python-docx`, `pypdf` and `
 ## PREPARE (application documents)
 | Script | Used for |
 |---|---|
-| `mkpkg.py` | Creates an `Application_Packages/<Company_Role>/` folder: posting, CV, supporting docs, optional size cap. Map your filenames in its `DOCS` dict |
+| `mkpkg.py` | Creates an `Application_Packages/<Company_Role>/` folder: posting, CV, supporting docs, optional size cap. Map your filenames in its `DOCS` dict. A posting URL that yields almost no text is re-fetched through Firecrawl when `FIRECRAWL_API_KEY` is set (`--firecrawl` forces it) |
 | `make_cover_letter.py` | Fills the .docx cover-letter template with five tailored paragraphs and prints the body word count. Strips zero-width/invisible characters from the text on the way in (`tests/test_strip_marks.py`) |
 | `docx2pdfa.ps1` | Converts a .docx to PDF/A through Word COM — plain `SaveAs` produces ~7 KB PDFs that portals reject |
 | `make_tailored_cv.py` | Builds a per-job tailored CV in LaTeX from `application/cv_data.py`, in the standard layout (`templates/cv/jobcv.sty`), and compiles it. The exception, not the default: the designed CV is what normally ships |
