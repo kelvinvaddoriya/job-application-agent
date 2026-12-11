@@ -15,8 +15,7 @@ human.
 - A browser harness connected to Chrome over CDP (Apply step only; not included — see
   [scripts/README.md](scripts/README.md))
 - Optional: `xelatex` for tailored LaTeX CVs and cover letters
-- Optional: a [Firecrawl](https://firecrawl.dev) API key (`FIRECRAWL_API_KEY`) to save postings from
-  JavaScript-rendered career pages
+- Recommended: a free [Firecrawl](https://www.firecrawl.dev) account (see below)
 
 ## Installation
 
@@ -30,6 +29,15 @@ export JOBAGENT_EMAIL="you@example.com"   # the one mailbox you apply from
 
 Then fill in `application/resume.md`, put your CV in `application/CV/primary/` and supporting
 documents in `Other Docs/`.
+
+**Recommended:** sign up for a free [Firecrawl](https://www.firecrawl.dev) account and set its API key.
+Many career sites (Workday, SuccessFactors, iCIMS, …) load postings with JavaScript, which a plain fetch
+cannot read; with the key, `mkpkg.py` re-fetches those pages through Firecrawl. The free plan includes
+1,000 credits a month, and a page costs about one credit, so it covers a normal job search at no cost.
+
+```bash
+export FIRECRAWL_API_KEY="fc-..."
+```
 
 ## Usage
 
